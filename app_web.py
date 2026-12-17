@@ -51,7 +51,44 @@ from engine.visualization import finite_prism_faces
 
 COLOR_OPTIONS = ['tab:blue', 'tab:orange', 'tab:green', 'tab:red', 'tab:purple', 'tab:brown']
 
-st.set_page_config(page_title="KuffGravMag Workbench", layout="wide")
+st.set_page_config(page_title="KuffGeo GravMag", layout="wide")
+
+st.markdown(
+    """
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+      html, body, [class*="css"] { font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+      [data-testid="stAppViewContainer"] { background: #0b1220; }
+      [data-testid="stHeader"] { background: rgba(17, 28, 46, .96); }
+      [data-testid="stSidebar"] { background: #111c2e; border-right: 1px solid #243247; }
+      [data-testid="stSidebar"] [data-testid="stMarkdownContainer"] a { color: #5eead4 !important; }
+      [data-testid="stMetric"] { padding: 12px; border: 1px solid #243247; border-radius: 12px; background: #111c2e; }
+      .stButton > button, .stDownloadButton > button { border-radius: 7px; border-color: #243247; }
+      a { color: #5eead4; }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
+
+st.sidebar.markdown("**KuffGeo Suite**")
+st.sidebar.markdown(
+    '<a href="https://kufftech-m4-server.taila1966f.ts.net:8443/" style="color:#5eead4;text-decoration:none;font-weight:600">← Geophysics Portal</a>',
+    unsafe_allow_html=True,
+)
+st.sidebar.markdown("---")
+
+plt.rcParams.update({
+    "figure.facecolor": "#0b1220",
+    "axes.facecolor": "#101b2d",
+    "axes.edgecolor": "#475569",
+    "axes.labelcolor": "#e5edf5",
+    "xtick.color": "#91a3b8",
+    "ytick.color": "#91a3b8",
+    "text.color": "#e5edf5",
+    "savefig.facecolor": "#0b1220",
+    "grid.color": "#243247",
+})
+
 
 
 def _restore_spatial_layer(processing_steps, attachments):
@@ -260,7 +297,8 @@ if st.sidebar.button("Import local layer", key="m71_import_layer"):
     except Exception as exc:
         st.sidebar.error(f"Could not load local layer: {exc}")
 
-st.title("🌐 KuffGravMag — 2.5D Mobile Workbench")
+st.title("KuffGeo GravMag")
+st.caption("KuffTech Geophysics · 2.5D gravity and magnetic workbench")
 
 # --- Sidebar Controls ---
 st.sidebar.header("🌍 Regional Ambient Field")
